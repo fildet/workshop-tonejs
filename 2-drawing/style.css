@@ -1,0 +1,60 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Playbar on top, canvas fills the rest. No scrolling. */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: none;
+    font-family: system-ui, sans-serif;
+}
+
+.playbar {
+    flex: none;
+    background-color: white;
+    padding: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    border-bottom: 1px solid #ddd;
+}
+
+.playbar > .title {
+    margin-left: auto;
+    color: #888;
+    font-size: 0.9em;
+}
+
+.playbar > button {
+    min-height: 3em;
+    min-width: 3em;
+    border: none;
+    background-color: #eee;
+    cursor: pointer;
+
+    &:hover {
+        background-color: rgb(70, 70, 70);
+        color: white;
+    }
+
+    &:active,
+    &.active {
+        background-color: black;
+        color: white;
+    }
+}
+
+canvas {
+    min-height: 100vh;
+    width: 100%;
+    cursor: crosshair;
+}
